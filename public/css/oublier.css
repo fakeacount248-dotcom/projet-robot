@@ -1,0 +1,394 @@
+/* =======================
+   RESET
+======================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =======================
+   BODY
+======================= */
+body {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    background: #0a0a0a;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* =======================
+   BACKGROUND CANVAS
+======================= */
+#bgCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.gradient-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, rgba(0,0,0,0.3), rgba(0,0,0,0.85));
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* =======================
+   CONTAINER
+======================= */
+.forgot-container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 480px;
+    margin: 2rem;
+    animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =======================
+   CARD
+======================= */
+.forgot-card {
+    background: rgba(8, 8, 18, 0.88);
+    backdrop-filter: blur(20px);
+    border-radius: 36px;
+    border: 1px solid rgba(255, 102, 0, 0.3);
+    box-shadow: 0 25px 45px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.03);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.forgot-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 30px 55px rgba(255,102,0,0.1);
+    border-color: rgba(255, 102, 0, 0.5);
+}
+
+/* =======================
+   HEADER
+======================= */
+.card-header {
+    position: relative;
+    text-align: center;
+    padding: 1.2rem 2rem 0.5rem;
+}
+
+/* BACK LINK */
+.back-link {
+    position: absolute;
+    left: 1.5rem;
+    top: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #ff884d;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 30px;
+    background: rgba(255, 102, 0, 0.08);
+    transition: all 0.2s ease;
+}
+
+.back-link:hover {
+    color: #ff6600;
+    background: rgba(255, 102, 0, 0.18);
+    transform: translateX(-3px);
+}
+
+/* =======================
+   LOGO
+======================= */
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Orbitron', monospace;
+    font-size: 1.7rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #ff6600, #ff3300);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin: 1rem 0 0.5rem;
+}
+
+.logo i {
+    color: #ff6600;
+    font-size: 1.8rem;
+}
+
+.logo span span {
+    background: linear-gradient(135deg, #ff8844, #ff4400);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+/* =======================
+   STATUS BADGE (RÉCUPÉRATION)
+======================= */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: -18px; /* 🔥 طلّعها لفوق أكثر */
+    position: relative;
+    top: -4px; /* 🔥 دعم إضافي */
+    padding: 0.4rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #ff884d;
+    background: rgba(255, 102, 0, 0.1);
+    border: 1px solid rgba(255, 102, 0, 0.25);
+}
+/* =======================
+   BODY CONTENT
+======================= */
+.card-body {
+    padding: 1.5rem 2rem 2rem;
+}
+
+/* =======================
+   WELCOME SECTION
+======================= */
+.welcome-section {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.icon-lock {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 1.2rem;
+    border-radius: 50%;
+    background: rgba(255, 102, 0, 0.12);
+    border: 1px solid rgba(255, 102, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-lock i {
+    font-size: 2rem;
+    color: #ff6600;
+}
+
+.welcome-section h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #ffffff, #ffaa66);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 0.6rem;
+}
+
+.welcome-section p {
+    color: #888;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    max-width: 320px;
+    margin: 0 auto;
+}
+
+/* =======================
+   FORM
+======================= */
+.forgot-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 16px;
+    color: #ff6600;
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 0.9rem 1rem 0.9rem 45px;
+    background: rgba(15, 15, 30, 0.8);
+    border: 1.5px solid rgba(255, 102, 0, 0.2);
+    border-radius: 20px;
+    color: #fff;
+    font-size: 0.95rem;
+    font-family: 'Space Grotesk', monospace;
+    transition: all 0.25s ease;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #ff6600;
+    box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.15);
+    background: rgba(20, 20, 40, 0.95);
+}
+
+.input-group input::placeholder {
+    color: #555;
+}
+
+/* =======================
+   MESSAGES
+======================= */
+.success-message,
+.error-message {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0.8rem;
+    border-radius: 16px;
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.success-message.show {
+    display: flex;
+    background: rgba(50, 255, 50, 0.1);
+    border: 1px solid rgba(50, 255, 50, 0.35);
+    color: #88ff88;
+}
+
+.error-message.show {
+    display: flex;
+    background: rgba(255, 50, 50, 0.1);
+    border: 1px solid rgba(255, 50, 50, 0.35);
+    color: #ff8888;
+}
+
+/* =======================
+   BUTTON
+======================= */
+.btn-reset {
+    width: 100%;
+    padding: 0.9rem;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(95deg, #ff6600, #ff3300);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    font-family: 'Orbitron', monospace;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 0 12px rgba(255, 102, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-reset:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(255, 102, 0, 0.5);
+}
+
+/* =======================
+   DIVIDER
+======================= */
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.5rem 0 1rem;
+}
+
+.divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 102, 0, 0.3), transparent);
+}
+
+.divider-text {
+    font-size: 0.75rem;
+    color: #666;
+    font-weight: 500;
+}
+
+/* =======================
+   HELP SECTION
+======================= */
+.help-section {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.help-section p {
+    color: #888;
+    font-size: 0.85rem;
+}
+
+.login-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 30px;
+    background: rgba(255, 102, 0, 0.08);
+    color: #ff884d;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.login-link:hover {
+    color: #ff6600;
+    background: rgba(255, 102, 0, 0.18);
+    transform: translateX(3px);
+}
+
+/* =======================
+   RESPONSIVE
+======================= */
+@media (max-width: 520px) {
+    .forgot-container {
+        margin: 1rem;
+    }
+
+    .card-body {
+        padding: 1.2rem 1.5rem;
+    }
+
+    .back-link span {
+        display: none;
+    }
+}
